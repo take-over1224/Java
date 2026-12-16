@@ -1,13 +1,12 @@
 import java.util.Scanner;
 import java.io.PrintWriter;
+import java.nio.charset.Charset;
 
 public class Chapter16_02 {
 	public static void main(String[] args) {
 		// コンソールに入力された内容をファイルに出力するという処理を作成します。
 		System.out.println("日記をつけます。");
 		System.out.println("本日のコメントを入力してください");
-		// Scanner sc = new Scanner(System.in);
-		// String input = sc.nextLine();
 
 		/*TODO: 調べながら入力された値をファイルに出力してください。
 		*      ※ 複数行登録したら改行して、書き込みできるようにしてください。 
@@ -20,11 +19,14 @@ public class Chapter16_02 {
 		String path = System.getProperty("user.home") + "\\Downloads\\diary.txt";
 
 		// 書き込み処理
-		try(Scanner sc = new Scanner(System.in); PrintWriter pw = new PrintWriter(path)) {
+		try(Scanner sc = new Scanner(System.in, Charset.forName("MS932")); PrintWriter pw = new PrintWriter(path)) {
+
 			// UI
 			System.out.println("[書き込み終了: 0]");
+
 			// 複数行の書き込み
 			while (true) {
+
 				// キーボード入力
 				String input = sc.nextLine();
 
